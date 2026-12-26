@@ -6,7 +6,16 @@ Ausgelegt für WLW186i-12 TP70 mit Außengerät WLW-5 MB AR, einen Fußboden-Hei
 Die Daten kommen lokal vom Buderus MX400 über die Integration [ha_bosch_k40rf](https://github.com/smoki3/ha_bosch_k40rf).
 Die Karte findet deren Entitäten selbst, auch wenn du sie umbenannt hast. Weitere HACS-Karten sind nicht nötig.
 
-## Einrichtung
+## Installation über HACS (empfohlen)
+
+1. In Home Assistant **HACS** öffnen, oben rechts **⋮ → Benutzerdefinierte Repositories**.
+2. Die GitHub-Adresse dieses Repositories eintragen, Typ **Dashboard** wählen und hinzufügen.
+3. „Buderus Heizung Card“ in HACS öffnen und **Herunterladen** wählen. HACS trägt die Ressource selbst ein.
+4. Browser neu laden, dann die Karte wie unten beschrieben einfügen.
+
+Neue Versionen zeigt HACS als Update an.
+
+## Installation von Hand
 
 1. `dist/buderus-heizung-card.js` nach `/config/www/` kopieren. Gab es den Ordner `www` vorher nicht, Home Assistant neu starten.
 2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**
@@ -14,13 +23,19 @@ Die Karte findet deren Entitäten selbst, auch wenn du sie umbenannt hast. Weite
    - Typ: JavaScript-Modul
 
    Fehlt der Menüpunkt, im Benutzerprofil den erweiterten Modus einschalten.
-3. Ein Dashboard anlegen, eine Ansicht vom Typ **Panel (eine Karte)** hinzufügen und als manuelle Karte eintragen:
-   ```yaml
-   type: custom:buderus-heizung-card
-   ```
-4. Browser neu laden. In der HA-App hilft sonst: App-Einstellungen → Frontend-Cache zurücksetzen.
 
 Nach einem Update der Datei die Zahl hinter `?v=` erhöhen.
+Nur einen der beiden Wege nutzen, sonst wird die Karte doppelt geladen.
+
+## Karte einfügen
+
+Ein Dashboard anlegen, eine Ansicht vom Typ **Panel (eine Karte)** hinzufügen und als manuelle Karte eintragen:
+
+```yaml
+type: custom:buderus-heizung-card
+```
+
+Erscheint die Karte nicht, den Browser neu laden. In der HA-App: App-Einstellungen → Frontend-Cache zurücksetzen.
 
 ## Optionen
 
